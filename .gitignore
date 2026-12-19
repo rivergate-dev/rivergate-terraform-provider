@@ -1,5 +1,7 @@
 # Local .terraform directories
 .terraform/
+dist/
+terraform-provider-rivergate
 
 # .tfstate files
 *.tfstate

@@ -1,0 +1,37 @@
+version: 2
+
+project_name: terraform-provider-rivergate
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - id: provider
+    main: ./cmd/terraform-provider-rivergate
+    binary: terraform-provider-rivergate_v{{ .Version }}
+    env:
+      - CGO_ENABLED=0
+    goos: [linux, darwin, windows]
+    goarch: [amd64, arm64]
+    ignore:
+      - goos: windows
+        goarch: arm64
+    ldflags:
+      - -s -w -X main.version={{ .Version }}
+
+archives:
+  - id: provider
+    builds: [provider]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    formats: [zip]
+    files:
+      - terraform-registry-manifest.json
+
+checksum:
+  name_template: checksums.txt
+
+release:
+  github:
+    owner: rivergate-dev
+    name: rivergate-terraform-provider
